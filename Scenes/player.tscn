@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://bpgfldpihjquy"]
+
+[ext_resource type="Script" uid="uid://3x21wb5eiugw" path="res://script/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://brlcw0m3upy8j" path="res://Assets/p1_spritesheet.png" id="1_v0iea"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 0, 72, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6t5aa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v0iea"]
+radius = 29.0
+height = 84.0
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_cvnsp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-3, -50)
+sprite_frames = SubResource("SpriteFrames_6t5aa")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, -46)
+shape = SubResource("CapsuleShape2D_v0iea")
