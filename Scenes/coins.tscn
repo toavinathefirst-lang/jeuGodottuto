@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpfl8liuemdud"]
+
+[ext_resource type="Texture2D" uid="uid://hmb2etnpw80k" path="res://Assets/items_spritesheet.png" id="1_tsooq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_665jj"]
+radius = 19.0
+
+[node name="piece" type="RigidBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tsooq")
+region_enabled = true
+region_rect = Rect2(301.5, 373, 44, 45)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_665jj")
