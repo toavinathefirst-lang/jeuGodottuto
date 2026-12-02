@@ -1,4 +1,5 @@
 extends CharacterBody2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 
 const SPEED = 300.0
@@ -19,6 +20,14 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("ui_left", "ui_right")
 	#print("direction = ", direction, " | velocity = ", velocity)
+	if direction >0:
+		animated_sprite_2d.flip_h=false
+	elif(direction<0):
+		animated_sprite_2d.flip_h=true
+	if direction == 0:
+		animated_sprite_2d.play("idle")
+	else:
+		animated_sprite_2d.play("walk")
 	if direction:
 		velocity.x = direction * SPEED
 	else:

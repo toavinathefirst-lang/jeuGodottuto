@@ -12,4 +12,5 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	get_tree().reload_current_scene()
+	if body.name == "player":
+		get_tree().reload_current_scene()
