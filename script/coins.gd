@@ -1,18 +1,9 @@
 extends RigidBody2D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
-
+@onready var game_manager: Node = get_parent().get_parent().get_node("gameManager")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	
 	if body.name == "player":
-		print(body.name)	
+		game_manager.augmenter_score()
 		queue_free()
 	

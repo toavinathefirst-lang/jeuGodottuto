@@ -1,27 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://cpfl8liuemdud"]
 
+[ext_resource type="Script" uid="uid://bjgp6w7yg7lan" path="res://script/coins.gd" id="1_ojwyu"]
 [ext_resource type="Texture2D" uid="uid://hmb2etnpw80k" path="res://Assets/items_spritesheet.png" id="1_tsooq"]
-
-[sub_resource type="GDScript" id="GDScript_dobl1"]
-script/source = "extends RigidBody2D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
-
-
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.name == \"player\":
-		print(body.name)	
-		queue_free()
-	
-"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_665jj"]
 radius = 19.0
@@ -30,7 +10,7 @@ radius = 19.0
 radius = 20.024984
 
 [node name="piece" type="RigidBody2D"]
-script = SubResource("GDScript_dobl1")
+script = ExtResource("1_ojwyu")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_tsooq")

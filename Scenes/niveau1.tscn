@@ -1,10 +1,12 @@
-[gd_scene load_steps=8 format=4 uid="uid://dk5m3mc21djdt"]
+[gd_scene load_steps=10 format=4 uid="uid://dk5m3mc21djdt"]
 
 [ext_resource type="PackedScene" uid="uid://bpgfldpihjquy" path="res://Scenes/player.tscn" id="1_c52c1"]
 [ext_resource type="Texture2D" uid="uid://dmsg2flh77b43" path="res://Assets/tiles_spritesheet.png" id="2_olfuc"]
 [ext_resource type="PackedScene" uid="uid://cpfl8liuemdud" path="res://Scenes/coins.tscn" id="3_yfc2c"]
 [ext_resource type="PackedScene" uid="uid://b23frfubona1f" path="res://Scenes/zonevide.tscn" id="4_2ndnf"]
 [ext_resource type="PackedScene" uid="uid://cykxfgkieab53" path="res://Scenes/spawner.tscn" id="4_frymo"]
+[ext_resource type="PackedScene" uid="uid://b7qf2rtjut52g" path="res://Scenes/gameManager.tscn" id="6_qrmio"]
+[ext_resource type="PackedScene" uid="uid://bhf6ldjgr2l8a" path="res://Scenes/score.tscn" id="7_hheho"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yfc2c"]
 texture = ExtResource("2_olfuc")
@@ -190,6 +192,8 @@ sources/0 = SubResource("TileSetAtlasSource_yfc2c")
 
 [node name="niveau1" type="Node2D"]
 
+[node name="gameManager" parent="." instance=ExtResource("6_qrmio")]
+
 [node name="player" parent="." instance=ExtResource("1_c52c1")]
 position = Vector2(74, 302)
 
@@ -200,23 +204,32 @@ tile_set = SubResource("TileSet_2ndnf")
 [node name="zoneVide" parent="." instance=ExtResource("4_2ndnf")]
 position = Vector2(1247, 648)
 
-[node name="spawner" parent="." instance=ExtResource("4_frymo")]
+[node name="coins" type="Node" parent="."]
+
+[node name="spawner" parent="coins" instance=ExtResource("4_frymo")]
 position = Vector2(511, 191)
 object_a_spawn = ExtResource("3_yfc2c")
 
-[node name="spawner3" parent="." instance=ExtResource("4_frymo")]
+[node name="spawner3" parent="coins" instance=ExtResource("4_frymo")]
 position = Vector2(789, 312)
 object_a_spawn = ExtResource("3_yfc2c")
 
-[node name="Timer" parent="spawner3" index="0"]
+[node name="Timer" parent="coins/spawner3" index="0"]
 wait_time = 5.0
 
-[node name="spawner2" parent="." instance=ExtResource("4_frymo")]
+[node name="spawner2" parent="coins" instance=ExtResource("4_frymo")]
 position = Vector2(205, 201)
 object_a_spawn = ExtResource("3_yfc2c")
 
-[node name="Timer" parent="spawner2" index="0"]
+[node name="Timer" parent="coins/spawner2" index="0"]
 wait_time = 3.0
 
-[editable path="spawner3"]
-[editable path="spawner2"]
+[node name="score" parent="." instance=ExtResource("7_hheho")]
+offset_left = 481.0
+offset_top = 28.0
+offset_right = 705.0
+offset_bottom = 111.0
+horizontal_alignment = 1
+
+[editable path="coins/spawner3"]
+[editable path="coins/spawner2"]
