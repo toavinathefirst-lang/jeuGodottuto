@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://dk5m3mc21djdt"]
+[gd_scene load_steps=11 format=4 uid="uid://dk5m3mc21djdt"]
 
 [ext_resource type="PackedScene" uid="uid://bpgfldpihjquy" path="res://Scenes/player.tscn" id="1_c52c1"]
 [ext_resource type="Texture2D" uid="uid://dmsg2flh77b43" path="res://Assets/tiles_spritesheet.png" id="2_olfuc"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cykxfgkieab53" path="res://Scenes/spawner.tscn" id="4_frymo"]
 [ext_resource type="PackedScene" uid="uid://b7qf2rtjut52g" path="res://Scenes/gameManager.tscn" id="6_qrmio"]
 [ext_resource type="PackedScene" uid="uid://bhf6ldjgr2l8a" path="res://Scenes/score.tscn" id="7_hheho"]
+[ext_resource type="AudioStream" uid="uid://qxok85uapna0" path="res://Assets/8Bit Title Screen.mp3" id="8_5b7fx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yfc2c"]
 texture = ExtResource("2_olfuc")
@@ -230,6 +231,10 @@ offset_top = 28.0
 offset_right = 705.0
 offset_bottom = 111.0
 horizontal_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_5b7fx")
+autoplay = true
 
 [editable path="coins/spawner3"]
 [editable path="coins/spawner2"]
