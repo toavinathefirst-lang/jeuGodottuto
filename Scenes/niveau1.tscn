@@ -203,7 +203,7 @@ tile_map_data = PackedByteArray("AAAAAAYAAAAHAAcAAAABAAYAAAAHAAcAAAACAAYAAAAHAAc
 tile_set = SubResource("TileSet_2ndnf")
 
 [node name="zoneVide" parent="." instance=ExtResource("4_2ndnf")]
-position = Vector2(1247, 648)
+position = Vector2(2325, 783)
 
 [node name="coins" type="Node" parent="."]
 
