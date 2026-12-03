@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b7qf2rtjut52g"]
+
+[ext_resource type="Script" uid="uid://d2ykxnc3osy30" path="res://script/game_manager.gd" id="1_sfebq"]
+
+[node name="gameManager" type="Node"]
+script = ExtResource("1_sfebq")

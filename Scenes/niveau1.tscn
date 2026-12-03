@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=4 uid="uid://dk5m3mc21djdt"]
+[gd_scene load_steps=8 format=4 uid="uid://dk5m3mc21djdt"]
 
 [ext_resource type="PackedScene" uid="uid://bpgfldpihjquy" path="res://Scenes/player.tscn" id="1_c52c1"]
 [ext_resource type="Texture2D" uid="uid://dmsg2flh77b43" path="res://Assets/tiles_spritesheet.png" id="2_olfuc"]
 [ext_resource type="PackedScene" uid="uid://cpfl8liuemdud" path="res://Scenes/coins.tscn" id="3_yfc2c"]
 [ext_resource type="PackedScene" uid="uid://b23frfubona1f" path="res://Scenes/zonevide.tscn" id="4_2ndnf"]
+[ext_resource type="PackedScene" uid="uid://cykxfgkieab53" path="res://Scenes/spawner.tscn" id="4_frymo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yfc2c"]
 texture = ExtResource("2_olfuc")
@@ -196,11 +197,26 @@ position = Vector2(74, 302)
 tile_map_data = PackedByteArray("AAAAAAYAAAAHAAcAAAABAAYAAAAHAAcAAAACAAYAAAAHAAcAAAADAAYAAAAHAAcAAAAFAAgAAAAIAAsAAAAGAAgAAAAHAAcAAAAHAAgAAAAHAAcAAAAIAAgAAAAIAAsAAAAKAAYAAAAHAAcAAAALAAYAAAAHAAcAAAAMAAYAAAAHAAcAAAAIAAcAAAAIAAIAAAAJAAYAAAAIAAIAAAAJAAcAAAAIAAEAAAAKAAcAAAAIAAsAAAAKAAgAAAAIAAsAAAALAAgAAAAIAAsAAAAMAAgAAAAIAAsAAAAMAAcAAAAIAAsAAAALAAcAAAAIAAsAAAAFAAcAAAAIAAAAAAAEAAYAAAAIAAAAAAAEAAcAAAAHAAwAAAADAAcAAAAIAAsAAAACAAcAAAAIAAsAAAABAAcAAAAIAAsAAAAAAAcAAAAIAAsAAAAAAAgAAAAIAAsAAAABAAgAAAAIAAsAAAACAAgAAAAIAAsAAAADAAgAAAAIAAsAAAAEAAgAAAAIAAsAAAAJAAgAAAAIAAsAAAANAAgAAAAGAAgAAAAOAAgAAAAGAAkAAAAPAAgAAAAGAAgAAAAQAAgAAAAGAAgAAAARAAgAAAAGAAgAAAASAAgAAAAGAAgAAAAAAAkAAAAHAAMAAAABAAkAAAAHAAMAAAACAAkAAAAHAAMAAAADAAkAAAAHAAMAAAAEAAkAAAAHAAMAAAAFAAkAAAAHAAMAAAAGAAkAAAAHAAMAAAAHAAkAAAAHAAMAAAAIAAkAAAAHAAMAAAAJAAkAAAAHAAMAAAAKAAkAAAAHAAMAAAALAAkAAAAHAAMAAAAMAAkAAAAHAAMAAAANAAkAAAAHAAMAAAAOAAkAAAAHAAMAAAAPAAkAAAAHAAMAAAAQAAkAAAAHAAMAAAARAAkAAAAHAAMAAAASAAkAAAAHAAMAAAAAAAoAAAAHAAMAAAABAAoAAAAHAAMAAAACAAoAAAAHAAMAAAADAAoAAAAHAAMAAAAEAAoAAAAHAAMAAAAFAAoAAAAHAAMAAAAGAAoAAAAHAAMAAAAHAAoAAAAHAAMAAAAIAAoAAAAHAAMAAAAJAAoAAAAHAAMAAAAKAAoAAAAHAAMAAAALAAoAAAAHAAMAAAAMAAoAAAAHAAMAAAANAAoAAAAHAAMAAAAOAAoAAAAHAAMAAAAPAAoAAAAHAAMAAAAQAAoAAAAHAAMAAAARAAoAAAAHAAMAAAASAAoAAAAHAAMAAAAAAAsAAAAHAAMAAAABAAsAAAAHAAMAAAACAAsAAAAHAAMAAAADAAsAAAAHAAMAAAAEAAsAAAAHAAMAAAAFAAsAAAAHAAMAAAAGAAsAAAAHAAMAAAAHAAsAAAAHAAMAAAAIAAsAAAAHAAMAAAAJAAsAAAAHAAMAAAAKAAsAAAAHAAMAAAALAAsAAAAHAAMAAAAMAAsAAAAHAAMAAAANAAsAAAAHAAMAAAAOAAsAAAAHAAMAAAAPAAsAAAAHAAMAAAAQAAsAAAAHAAMAAAARAAsAAAAHAAMAAAASAAsAAAAHAAMAAAABAAUAAAAEAAMAAAA=")
 tile_set = SubResource("TileSet_2ndnf")
 
-[node name="piece" parent="." instance=ExtResource("3_yfc2c")]
-position = Vector2(500, 375)
-
-[node name="piece2" parent="." instance=ExtResource("3_yfc2c")]
-position = Vector2(859, 386)
-
 [node name="zoneVide" parent="." instance=ExtResource("4_2ndnf")]
 position = Vector2(1247, 648)
+
+[node name="spawner" parent="." instance=ExtResource("4_frymo")]
+position = Vector2(511, 191)
+object_a_spawn = ExtResource("3_yfc2c")
+
+[node name="spawner3" parent="." instance=ExtResource("4_frymo")]
+position = Vector2(789, 312)
+object_a_spawn = ExtResource("3_yfc2c")
+
+[node name="Timer" parent="spawner3" index="0"]
+wait_time = 5.0
+
+[node name="spawner2" parent="." instance=ExtResource("4_frymo")]
+position = Vector2(205, 201)
+object_a_spawn = ExtResource("3_yfc2c")
+
+[node name="Timer" parent="spawner2" index="0"]
+wait_time = 3.0
+
+[editable path="spawner3"]
+[editable path="spawner2"]
